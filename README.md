@@ -56,7 +56,7 @@ while (1)
 }
  ~~~
 ## Output
-<img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/2df57e06-a24d-48f7-948d-c98255320656" />
+<img width="960" height="1280" alt="image" src="https://github.com/user-attachments/assets/2602b420-80e0-405a-ac24-ed6fad70efd5" />
 
 ## Result
 Thus, a push button was successfully interfaced with the STM32 microcontroller, and the LED was controlled based on the status of the push butto
