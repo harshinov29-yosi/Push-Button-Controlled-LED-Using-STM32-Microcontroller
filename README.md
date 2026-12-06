@@ -1,7 +1,7 @@
 Push Button Controlled LED Using STM32 Microcontroller
-Aim
+## Aim
 To interface a push button and an LED with an STM32 microcontroller and control the LED based on the status of the push button.
-Apparatus Required
+## Apparatus Required
 | S. No. | Component | Quantity |
 |---:|---|---:|
 | 1 | STM32 development board | 1 |
@@ -31,27 +31,32 @@ Circuit Connections
 7. Otherwise, turn OFF the LED.
 8. Repeat steps 5–7 continuously.
 9. Program – Embedded C
-10. while (1)
+
+## Program – Embedded C
+
+~~~
+while (1)
 {
-    // Check whether the push button is pressed
-    if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_SET)
-    {
-        // Turn ON the LED
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, GPIO_PIN_SET);
-    }
-    else
-    {
-        // Turn OFF the LED
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, GPIO_PIN_RESET);
-    }
+    /* USER CODE END WHILE */
+	  if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_13) == GPIO_PIN_RESET)
+	      {
+	          HAL_Delay(30);
 
-    HAL_Delay(20);
+	          if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_13) == GPIO_PIN_RESET)
+	          {
+	              HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+
+	              while (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_13) == GPIO_PIN_RESET)
+	              {
+	              }
+
+	              HAL_Delay(30);
+	          }
+
 }
+ ~~~
+## Output
+<img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/2df57e06-a24d-48f7-948d-c98255320656" />
 
-
-    Output
-
-
-
-    Result
+## Result
 Thus, a push button was successfully interfaced with the STM32 microcontroller, and the LED was controlled based on the status of the push butto
